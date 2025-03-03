@@ -1,5 +1,3 @@
-# Installing Entity Framework Core Packages
-
 EF Core is not included in .NET by default and must be installed via NuGet. The two main packages required are:
 
 **1. EF Core Database Provider** – Enables EF Core to interact with a database. Install the appropriate provider based on your database:
