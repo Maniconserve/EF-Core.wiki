@@ -24,4 +24,5 @@
 
 * The entity is not being tracked by EF Core.
 * It will not be included in database operations unless explicitly attached.
-To see the practical implementation
+
+[To see the practical implementation visit the link](https://github.com/Maniconserve/EntityStates_CRUD.git)
