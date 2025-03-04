@@ -78,66 +78,174 @@ we can see the table created in the respective database
 
 ![image](https://github.com/user-attachments/assets/fd59ed15-4859-4cf9-b0c3-f28f0dc29b17)
 
-## Step 6: Insert Data into Database
-Add new records using the **DbContext**.
 
-```
-using (var context = new SchoolContext())
-{
-    var student = new Student { Name = "John Doe", Age = 20 };
-    context.Students.Add(student);
-    context.SaveChanges();
-}
-```
+## Step 6: Modifying an Existing Table in Code First Approach  
 
-## Step 7: Retrieve and Display Data
-Query the database to retrieve data.
+After creating a table, you might need to modify it by **adding a new column**, **making a column nullable**, **setting it as non-nullable**, **renaming it**, etc. Below are different modifications and how to apply them using migrations.  
 
-```
-using (var context = new SchoolContext())
-{
-    var students = context.Students.ToList();
-    foreach (var student in students)
-    {
-        Console.WriteLine($"ID: {student.Id}, Name: {student.Name}, Age: {student.Age}");
-    }
-}
-```
+---  
 
-## Step 8: Update a Record
-Modify an existing record in the database.
+### **1. Dropping a Column**  
+- Remove the property from the entity class.  
+- Run migration and update the database.  
 
+```csharp  
+public class Student  
+{  
+    public int Id { get; set; }  
+    public string Name { get; set; }  
+    // public int Age { get; set; }  // Remove this line to drop the column  
+}  
 ```
-using (var context = new SchoolContext())
-{
-    var student = context.Students.FirstOrDefault(s => s.Name == "John Doe");
-    if (student != null)
-    {
-        student.Age = 21;
-        context.SaveChanges();
-    }
-}
+```
+add-migration RemoveAgeColumn  
+update-database   
+```
+Generated Migration:  
+```csharp  
+protected override void Up(MigrationBuilder migrationBuilder)  
+{  
+    migrationBuilder.DropColumn(  
+        name: "Age",  
+        table: "Students");  
+}  
 ```
 
-## Step 9: Delete a Record
-Remove an entry from the database.
+---  
+
+### **2. Adding a New Column**  
+- Add a new property to the entity.  
+
+```csharp  
+public class Student  
+{  
+    public int Id { get; set; }  
+    public string Name { get; set; }  
+    public int Age { get; set; }  // New column added  
+}  
+```
+```
+add-migration AddAgeColumn  
+update-database 
+```
+Generated Migration:  
+```csharp  
+protected override void Up(MigrationBuilder migrationBuilder)  
+{  
+    migrationBuilder.AddColumn<int>(  
+        name: "Age",  
+        table: "Students",  
+        nullable: false,  
+        defaultValue: 0);  
+}  
+```
+
+---  
+
+### **3. Making an Existing Column Nullable**  
+- Modify the property in the entity to allow **null**.  
+
+```csharp  
+public class Student  
+{  
+    public int Id { get; set; }  
+    public string Name { get; set; }  
+    public int? Age { get; set; }  // Made nullable  
+}  
+```
+```
+add-migration MakeAgeNullable  
+update-database  
+```
+Generated Migration:  
+```csharp  
+protected override void Up(MigrationBuilder migrationBuilder)  
+{  
+    migrationBuilder.AlterColumn<int?>(  
+        name: "Age",  
+        table: "Students",  
+        nullable: true);  
+}  
+```
+
+---  
+
+### **4. Making an Existing Column Non-Nullable**  
+- Modify the property in the entity to **not allow nulls**.  
+- Set a default value in migration to avoid errors.  
+
+```csharp  
+public class Student  
+{  
+    public int Id { get; set; }  
+    public string Name { get; set; }  
+    public int Age { get; set; }  // Made non-nullable  
+}  
+```
+```
+add-migration MakeAgeNotNullable  
+update-database 
+```
+Generated Migration:  
+```csharp  
+protected override void Up(MigrationBuilder migrationBuilder)  
+{  
+    migrationBuilder.AlterColumn<int>(  
+        name: "Age",  
+        table: "Students",  
+        nullable: false,  
+        defaultValue: 18);  // Default value to prevent null errors  
+}  
+```
+
+---  
+
+### **5. Renaming a Column**  
+If you want to rename a column, you need to **keep the existing property** and use migration commands.  
 
 ```
-using (var context = new SchoolContext())
-{
-    var student = context.Students.FirstOrDefault(s => s.Name == "John Doe");
-    if (student != null)
-    {
-        context.Students.Remove(student);
-        context.SaveChanges();
-    }
-}
+add-migration RenameAgeToStudentAge  
+update-database  
+```
+Generated Migration:  
+```csharp  
+protected override void Up(MigrationBuilder migrationBuilder)  
+{  
+    migrationBuilder.RenameColumn(  
+        name: "Age",  
+        table: "Students",  
+        newName: "StudentAge");  
+}  
 ```
 
-## Step 10: Summary
-1. **Install** EF Core Packages
-2. **Create** Model and Context Classes
-3. **Apply Migrations** to Generate Database
-4. **Perform CRUD Operations** (**Insert, Retrieve, Update, Delete**)
+---  
 
+### **6. Changing Column Data Type**  
+Modify the property type in the entity.  
 
+```csharp  
+public class Student  
+{  
+    public int Id { get; set; }  
+    public string Name { get; set; }  
+    public string Age { get; set; }  // Changed from int to string  
+}  
+```
+```
+add-migration ChangeAgeType  
+update-database  
+```
+Generated Migration:  
+```csharp  
+protected override void Up(MigrationBuilder migrationBuilder)  
+{  
+    migrationBuilder.AlterColumn<string>(  
+        name: "Age",  
+        table: "Students",  
+        nullable: false);  
+}  
+```
+
+---  
+
+These are different modifications you can apply to your **Code First** database schema.
