@@ -167,6 +167,7 @@ protected override void Up(MigrationBuilder migrationBuilder)
         nullable: true);  
 }  
 ```
+![image](https://github.com/user-attachments/assets/5a85c5f5-c7ae-45a4-b471-98e5f6174510)
 
 ---  
 
@@ -197,6 +198,7 @@ protected override void Up(MigrationBuilder migrationBuilder)
         defaultValue: 18);  // Default value to prevent null errors  
 }  
 ```
+![image](https://github.com/user-attachments/assets/c88757aa-b40d-4463-b5a0-febbeefa5e65)
 
 ---  
 
@@ -245,6 +247,7 @@ protected override void Up(MigrationBuilder migrationBuilder)
         nullable: false);  
 }  
 ```
+![image](https://github.com/user-attachments/assets/f6693310-50ee-413b-8c17-1cb7d0e6e634)
 
 ---  
 
