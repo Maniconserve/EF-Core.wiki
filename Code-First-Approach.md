@@ -1,5 +1,3 @@
-# Code First Approach in .NET Console Application
-
 Code First approach in Entity Framework allows you to define database tables using C# classes instead of designing the database first. The database is automatically created based on the model classes and can be updated using migrations. 
 
 ## Step 1: Install Required Packages
