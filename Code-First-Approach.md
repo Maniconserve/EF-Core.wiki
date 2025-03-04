@@ -10,6 +10,7 @@ Install-Package Microsoft.EntityFrameworkCore
 Install-Package Microsoft.EntityFrameworkCore.SqlServer
 Install-Package Microsoft.EntityFrameworkCore.Tools
 ```
+![image](https://github.com/user-attachments/assets/d567d868-bb78-45cb-9947-7e8ac49ebb4c)
 
 ## Step 2: Create Model Class
 Create an entity class representing a database table.
@@ -24,10 +25,12 @@ public class Student
 ```
 
 ## Step 3: Create a DbContext Class
-Define a context class that inherits from **DbContext**.
+Define a context class that inherits from **DbContext** and reads the connection string from a configuration file.
 
 ```
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using System.IO;
 
 public class SchoolContext : DbContext
 {
@@ -35,20 +38,49 @@ public class SchoolContext : DbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
-        optionsBuilder.UseSqlServer("Server=YOUR_SERVER;Database=SchoolDB;Trusted_Connection=True;");
+        var configuration = new ConfigurationBuilder()
+            .SetBasePath(Directory.GetCurrentDirectory())
+            .AddJsonFile("appsettings.json")
+            .Build();
+        
+        string connectionString = configuration.GetConnectionString("DefaultConnection");
+        optionsBuilder.UseSqlServer(connectionString);
     }
 }
 ```
 
-## Step 4: Create and Apply Migrations
+## Step 4: Configure Connection String in appsettings.json
+Create an **appsettings.json** file in the project root and define the connection string.
+```
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=YOUR_SERVER;Database=SchoolDB;Trusted_Connection=True;"
+  }
+}
+```
+## Step 5: Create and Apply Migrations
 Use **Entity Framework** commands to create and apply migrations.
 
 ```
-dotnet ef migrations add InitialCreate
-dotnet ef database update
+PM> Add-Migration students
+```
+![image](https://github.com/user-attachments/assets/cf95e3dd-6229-4e02-a1cc-86078958adab)
+
+When a migration is created, a generated C# file is produced with the specified migration name. This file contains Up and Down methods, which define the changes applied to the database and the actions needed to revert those changes, respectively.
+
+![image](https://github.com/user-attachments/assets/74db8e34-3016-4066-a45e-2ce60c8e51a9)
+
+```
+PM> Update-Database
 ```
 
-## Step 5: Insert Data into Database
+![image](https://github.com/user-attachments/assets/37007b94-92a5-4d43-a16d-01feabb5ede7)
+
+we can see the table created in the respective database
+
+![image](https://github.com/user-attachments/assets/fd59ed15-4859-4cf9-b0c3-f28f0dc29b17)
+
+## Step 6: Insert Data into Database
 Add new records using the **DbContext**.
 
 ```
@@ -60,7 +92,7 @@ using (var context = new SchoolContext())
 }
 ```
 
-## Step 6: Retrieve and Display Data
+## Step 7: Retrieve and Display Data
 Query the database to retrieve data.
 
 ```
@@ -74,7 +106,7 @@ using (var context = new SchoolContext())
 }
 ```
 
-## Step 7: Update a Record
+## Step 8: Update a Record
 Modify an existing record in the database.
 
 ```
@@ -89,7 +121,7 @@ using (var context = new SchoolContext())
 }
 ```
 
-## Step 8: Delete a Record
+## Step 9: Delete a Record
 Remove an entry from the database.
 
 ```
@@ -104,7 +136,7 @@ using (var context = new SchoolContext())
 }
 ```
 
-## Step 9: Summary
+## Step 10: Summary
 1. **Install** EF Core Packages
 2. **Create** Model and Context Classes
 3. **Apply Migrations** to Generate Database
