@@ -158,5 +158,5 @@ class Program
 ```
  Update-Database
 ```
-
+[Check the git repo](https://github.com/Maniconserve/EFCore_LINQ.git) 
 ---
