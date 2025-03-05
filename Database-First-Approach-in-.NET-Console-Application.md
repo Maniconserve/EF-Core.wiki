@@ -1,7 +1,3 @@
-
-![image](https://github.com/user-attachments/assets/734d7a41-c52b-49c3-9a04-d9c064902175)
-# Database First Approach in .NET Console Application
-
 ## Introduction
 Database First is an approach in Entity Framework where the database schema is already designed, and models are generated based on the existing database. This guide explains how to implement the Database First approach in a .NET Console Application using Entity Framework Core.
 
@@ -20,11 +16,14 @@ Run the following command in Package Manager Console (PMC) to generate entity cl
 Scaffold-DbContext "Server=localhost\SQLEXPRESS;Database=YourDatabaseName;Trusted_Connection=True;TrustServerCertificate=True;" Microsoft.EntityFrameworkCore.SqlServer -OutputDir Models
 ```
 Before Running
+
 ![image](https://github.com/user-attachments/assets/93e2b5aa-4507-474a-a621-33e1586a2a61)
 
 This command generates:
 - `DbContext` class (e.g., `YourDatabaseNameContext`)
 - Entity classes for each table in the `Models` folder
+
+![image](https://github.com/user-attachments/assets/ffd6ea1a-6f3c-4542-8e27-375898d3856a)
 
 ## Step 3: Configure DbContext in Console Application
 Modify `Program.cs` to initialize `DbContext` and interact with the database:
@@ -50,45 +49,9 @@ class Program
     }
 }
 ```
+![image](https://github.com/user-attachments/assets/734d7a41-c52b-49c3-9a04-d9c064902175)
 
-## Step 4: Perform CRUD Operations
-### Insert Data
-```csharp
-using (var context = new YourDatabaseNameContext())
-{
-    var newRecord = new YourTableName { Name = "New Data" };
-    context.YourTableName.Add(newRecord);
-    context.SaveChanges();
-}
-```
-
-### Update Data
-```csharp
-using (var context = new YourDatabaseNameContext())
-{
-    var record = context.YourTableName.FirstOrDefault(r => r.Id == 1);
-    if (record != null)
-    {
-        record.Name = "Updated Name";
-        context.SaveChanges();
-    }
-}
-```
-
-### Delete Data
-```csharp
-using (var context = new YourDatabaseNameContext())
-{
-    var record = context.YourTableName.FirstOrDefault(r => r.Id == 1);
-    if (record != null)
-    {
-        context.YourTableName.Remove(record);
-        context.SaveChanges();
-    }
-}
-```
-
-## Step 5: Storing Connection String Securely
+## Step 4: Storing Connection String Securely
 Instead of hardcoding, store the connection string in `appsettings.json`:
 ```json
 {
