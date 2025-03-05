@@ -76,6 +76,7 @@ protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     }
 }
 ```
+[Git Link](https://github.com/Maniconserve/EFCore_DBFirst.git)
 
 ## Conclusion
 The Database First approach in EF Core is useful when working with an existing database. By scaffolding the DbContext and models, developers can easily integrate a database into a .NET Console application and perform CRUD operations efficiently.
