@@ -133,6 +133,7 @@ static void ExplicitLoading(ApplicationDbContext context)
 - **Eager Loading:** Fetches data immediately with `.Include()`.
 - **Lazy Loading:** Fetches related data only when accessed (requires `UseLazyLoadingProxies()`).
 - **Explicit Loading:** Manually loads related data using `Load()`.
+
 [Git Repo](https://github.com/Maniconserve/Loadings.git)
 ---
 
