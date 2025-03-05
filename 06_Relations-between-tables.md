@@ -161,5 +161,6 @@ protected override void Up(MigrationBuilder migrationBuilder)
 ---  
 ****
 [Check the git repo](https://github.com/Maniconserve/EFCore_CodeFirstApproach.git)
+
 These are the different types of relationships you can define in **Code First Approach** using **Entity Framework Core**.
 
