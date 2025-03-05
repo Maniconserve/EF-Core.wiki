@@ -2,10 +2,11 @@
 To enable **Dependency Injection** and **Entity Framework Core**, install the following NuGet packages:
 
 ```sh
- dotnet add package Microsoft.Extensions.DependencyInjection
- dotnet add package Microsoft.EntityFrameworkCore
- dotnet add package Microsoft.EntityFrameworkCore.SqlServer
- dotnet add package Microsoft.Extensions.Configuration.Json
+ Install-Package Microsoft.EntityFrameworkCore
+ Install-Package Microsoft.EntityFrameworkCore.SqlServer
+ Install-Package Microsoft.EntityFrameworkCore.Tools
+ Install-Package Microsoft.Extensions.DependencyInjection
+ Install-Package Microsoft.Extensions.Configuration.Json
 ```
 
 ---
