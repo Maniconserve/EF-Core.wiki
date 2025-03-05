@@ -114,30 +114,29 @@ class Program
         if (!context.Students.Any())
         {
             context.Students.AddRange(
-                new Student { Name = "Alice", Age = 22, Grade = "A" },
-                new Student { Name = "Bob", Age = 20, Grade = "B" },
-                new Student { Name = "Charlie", Age = 21, Grade = "A" },
-                new Student { Name = "David", Age = 23, Grade = "C" }
+                new Student { Name = "Mani", Age = 22, Grade = "A" },
+                new Student { Name = "Pranav", Age = 20, Grade = "B" },
+                new Student { Name = "Bhaskar", Age = 21, Grade = "A" },
+                new Student { Name = "Vivek", Age = 23, Grade = "C" }
             );
 
             context.SaveChanges();
-            Console.WriteLine("✅ Sample Data Inserted.");
         }
     }
 
     static void PerformLINQQueries(ApplicationDbContext context)
     {
-        var student = context.Students.FirstOrDefault(s => s.Name == "Alice");
-        Console.WriteLine($"🔍 Search Result: {student?.Name} - Age: {student?.Age}, Grade: {student?.Grade}");
+        var student = context.Students.FirstOrDefault(s => s.Name == "Mani");
+        Console.WriteLine($"Search Result: {student?.Name} - Age: {student?.Age}, Grade: {student?.Grade}");
 
         var filteredStudents = context.Students.Where(s => s.Age > 21).ToList();
-        Console.WriteLine("🎯 Students Older than 21:");
+        Console.WriteLine("Students Older than 21:");
         filteredStudents.ForEach(s => Console.WriteLine($"{s.Name}, Age: {s.Age}"));
 
         var groupedStudents = context.Students.GroupBy(s => s.Grade)
             .Select(g => new { Grade = g.Key, Count = g.Count() });
 
-        Console.WriteLine("\n📊 Students Grouped by Grade:");
+        Console.WriteLine("\n Students Grouped by Grade:");
         foreach (var group in groupedStudents)
         {
             Console.WriteLine($"Grade {group.Grade}: {group.Count} students");
@@ -149,27 +148,14 @@ class Program
 ---
 
 ### **Step 6: Run Migrations to Create Database**
-1️⃣ **Initialize Migrations**
-```sh
- dotnet ef migrations add InitialCreate
+**Initialize Migrations**
+```
+ Add-Migration InitialCreate
 ```
 
-2️⃣ **Apply Migrations**
-```sh
- dotnet ef database update
+**Apply Migrations**
+```
+ Update-Database
 ```
 
 ---
-
-### **Step 7: Features Covered**
-✔ **Dependency Injection** for `ApplicationDbContext`  
-✔ **Using `appsettings.json`** for the connection string  
-✔ **Entity Framework Code First Approach**  
-✔ **Inserting Sample Data** into the database  
-✔ **Performing LINQ Queries**:  
-   - Searching (`FirstOrDefault`)  
-   - Filtering (`Where`)  
-   - Grouping (`GroupBy`)  
-
-🚀 **Now, run the application to create the database, insert data, and execute LINQ queries!**
-
